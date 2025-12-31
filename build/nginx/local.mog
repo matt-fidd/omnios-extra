@@ -18,6 +18,7 @@
 
 license LICENSE license=simplified-BSD
 license ../ngx_brotli-$(BROTLI)/LICENSE license=simplified-BSD/ngx_brotli
+license ../ngx_http_acme_module-$(ACMEVER)/LICENSE license=Apache2/ngx_http_acme_module
 
 <include mediated-binlink.mog>
 <include mediated-manlink.mog>

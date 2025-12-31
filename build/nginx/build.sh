@@ -25,6 +25,8 @@ DESC="nginx is a high-performance HTTP(S) server and reverse proxy"
 
 # Brotli source from https://github.com/google/ngx_brotli
 BROTLIVER=1.0.0rc
+# ACME module source from https://github.com/nginx/nginx-acme
+ACMEVER=0.3.1
 
 set_arch 64
 set_clangver
@@ -52,6 +54,7 @@ XFORM_ARGS="
     -DsVERSION=
     -DDsVERSION=
     -DBROTLI=$BROTLIVER
+    -DACMEVER=$ACMEVER
 "
 
 CONFIGURE_OPTS[amd64]=
@@ -88,6 +91,7 @@ CONFIGURE_OPTS="
     --http-uwsgi-temp-path=/tmp/.nginx/uwsgi
     --http-scgi-temp-path=/tmp/.nginx/scgi
     --add-dynamic-module=../ngx_brotli-$BROTLIVER
+    --add-dynamic-module=../ngx_http_acme_module-$ACMEVER
 "
 
 
@@ -106,6 +110,7 @@ init
 download_source $PROG $PROG $VER
 patch_source
 BUILDDIR=ngx_brotli-$BROTLIVER download_source $PROG/brotli v$BROTLIVER
+BUILDDIR= clone_github_source -dependency ngx_http_acme_module-$ACMEVER "$GITHUB/nginx/nginx-acme" main
 prep_build autoconf-like
 build
 copy_man_page
